@@ -1,0 +1,33 @@
+import { useState } from "react";
+
+function RegisterForm({ eventId, refreshEvents }) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+
+  const register = async () => {
+    await fetch("http://localhost:8081/apireg/registrations", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name,
+        email,
+        event: { id: eventId }
+      })
+    });
+
+    refreshEvents();
+    setName("");
+    setEmail("");
+  };
+
+  return (
+    <div>
+      <input placeholder="Name" value={name} onChange={e => setName(e.target.value)} />
+      <input placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} />
+      <button onClick={register}>Register</button>
+    </div>
+  );
+}
+
+export default RegisterForm;
+
